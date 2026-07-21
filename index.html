@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виталий Югай | AI Engineer & Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #5B4BD5;
+            --secondary: #00B4D8;
+            --accent: #FF6B6B;
+            --dark: #211F3B;
+            --darker: #F8F7FC;
+            --light: #FFFFFF;
+            --gray: #6B6B80;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle at 20% 80%, rgba(108, 92, 231, 0.10) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 180, 216, 0.07) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.05) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2%, 2%) rotate(1deg); }
+            50% { transform: translate(0, 4%) rotate(0deg); }
+            75% { transform: translate(-2%, 2%) rotate(-1deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(33, 31, 59, 0.06);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.08);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #00FF88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid rgba(33, 31, 59, 0.15);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(33, 31, 59, 0.08);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Services Section */
+        .section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(33, 31, 59, 0.07);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(33, 31, 59, 0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 30px 60px rgba(108, 92, 231, 0.15);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card:nth-child(1) .service-icon { background: rgba(108, 92, 231, 0.15); }
+        .service-card:nth-child(2) .service-icon { background: rgba(0, 180, 216, 0.15); }
+        .service-card:nth-child(3) .service-icon { background: rgba(255, 107, 107, 0.15); }
+        .service-card:nth-child(4) .service-icon { background: rgba(0, 200, 130, 0.15); }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, transparent, rgba(108, 92, 231, 0.03), transparent);
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-text .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .code-window {
+            background: #0D0D12;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .code-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .code-dot:nth-child(1) { background: #FF5F56; }
+        .code-dot:nth-child(2) { background: #FFBD2E; }
+        .code-dot:nth-child(3) { background: #27CA40; }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: 'Fira Code', 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        .code-line {
+            display: flex;
+        }
+
+        .code-num {
+            color: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            user-select: none;
+        }
+
+        .code-content .keyword { color: #C678DD; }
+        .code-content .function { color: #61AFEF; }
+        .code-content .string { color: #98C379; }
+        .code-content .comment { color: #5C6370; }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(33, 31, 59, 0.07);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(33, 31, 59, 0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.12);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tag {
+            background: rgba(0, 180, 216, 0.12);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Gallery / Carousel Section */
+        .carousel {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .carousel-viewport {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid rgba(33, 31, 59, 0.07);
+            box-shadow: 0 20px 50px rgba(33, 31, 59, 0.1);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            background: #F1F0F9;
+        }
+
+        .carousel-caption {
+            padding: 1.3rem 1.5rem 1.6rem;
+            text-align: center;
+        }
+
+        .carousel-caption h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .carousel-caption p {
+            color: var(--gray);
+            font-size: 0.88rem;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 210px;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(33, 31, 59, 0.1);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--dark);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(33, 31, 59, 0.12);
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .carousel-prev { left: 14px; }
+        .carousel-next { right: 14px; }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            width: 26px;
+            border-radius: 4px;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide img {
+                height: 320px;
+            }
+
+            .carousel-btn {
+                top: 160px;
+                width: 38px;
+                height: 38px;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            background: linear-gradient(180deg, transparent, rgba(108, 92, 231, 0.05));
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-radius: 30px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.1);
+        }
+
+        .contact-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: rgba(108, 92, 231, 0.06);
+            border: 1px solid rgba(108, 92, 231, 0.18);
+            border-radius: 50px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(33, 31, 59, 0.06);
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">VITALIY.YUGAY</div>
+        <ul class="nav-links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#gallery">Фото</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#contact" class="nav-cta">Связаться</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>Доступен для проектов</span>
+            </div>
+            <h1>
+                Виталий Югай<br>
+                <span class="gradient">AI Engineer & Developer</span>
+            </h1>
+            <p class="hero-subtitle">
+                Создаю интеллектуальные системы, торговых ботов и автоматизацию. 
+                Превращаю идеи в работающие AI-решения.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    💬 Написать мне
+                </a>
+                <a href="#projects" class="btn btn-secondary">
+                    📂 Смотреть проекты
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Лет опыта</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Проектов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Клиентов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h2>Привет! Я создаю будущее с AI</h2>
+                <p>
+                    Я <span class="highlight">AI Engineer</span> и <span class="highlight">Full-Stack Developer</span> 
+                    с опытом создания интеллектуальных систем автоматизации.
+                </p>
+                <p>
+                    Специализируюсь на разработке <span class="highlight">торговых ботов</span>, 
+                    <span class="highlight">AI-ассистентов</span>, систем обработки видео и парсеров.
+                    Работаю с современными технологиями машинного обучения и нейросетями.
+                </p>
+                <div class="skills-list">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">MT5/MQL5</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">Neural Networks</span>
+                    <span class="skill-tag">Telegram Bots</span>
+                    <span class="skill-tag">Video Processing</span>
+                    <span class="skill-tag">FFmpeg</span>
+                </div>
+            </div>
+            <div class="about-visual fade-in">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dot"></div>
+                        <div class="code-dot"></div>
+                        <div class="code-dot"></div>
+                    </div>
+                    <div class="code-body">
+                        <div class="code-line">
+                            <span class="code-num">1</span>
+                            <span class="code-content"><span class="keyword">class</span> <span class="function">AIBot</span>:</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">2</span>
+                            <span class="code-content">    <span class="keyword">def</span> <span class="function">__init__</span>(self):</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">3</span>
+                            <span class="code-content">        self.model = <span class="string">"GPT-4"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">4</span>
+                            <span class="code-content">        self.voice = <span class="string">"Nova"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">5</span>
+                            <span class="code-content">        </span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">6</span>
+                            <span class="code-content">    <span class="keyword">def</span> <span class="function">think</span>(self, task):</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">7</span>
+                            <span class="code-content">        <span class="comment"># Создаю AI решения</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-num">8</span>
+                            <span class="code-content">        <span class="keyword">return</span> <span class="function">analyze</span>(task)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="section-header fade-in">
+            <div class="section-tag">Фото</div>
+            <h2 class="section-title">Немного обо мне лично</h2>
+            <p class="section-desc">Рабочее место и подтверждённая квалификация</p>
+        </div>
+        <div class="carousel fade-in">
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="images/photo1.jpg" alt="Виталий Югай за рабочим местом">
+                        <div class="carousel-caption">
+                            <h4>Виталий Югай</h4>
+                            <p>AI Engineer & Developer</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/photo2.jpg" alt="Сертификат AI Senior Level">
+                        <div class="carousel-caption">
+                            <h4>Сертификат AI Senior Level</h4>
+                            <p>Online Educational Academy VeraVia edu</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/photo3.jpg" alt="Дипломы об окончании курсов">
+                        <div class="carousel-caption">
+                            <h4>Подтверждённые квалификации</h4>
+                            <p>Сертификаты о прохождении курсов</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-prev" aria-label="Предыдущее фото">‹</button>
+                <button class="carousel-btn carousel-next" aria-label="Следующее фото">›</button>
+            </div>
+            <div class="carousel-dots">
+                <button class="carousel-dot active" data-index="0" aria-label="Фото 1"></button>
+                <button class="carousel-dot" data-index="1" aria-label="Фото 2"></button>
+                <button class="carousel-dot" data-index="2" aria-label="Фото 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-header fade-in">
+            <div class="section-tag">Услуги</div>
+            <h2 class="section-title">Что я создаю</h2>
+            <p class="section-desc">Полный спектр AI-решений для вашего бизнеса</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🤖</div>
+                <h3>AI Ассистенты</h3>
+                <p>Умные голосовые помощники с пониманием русского языка. Интеграция с Telegram, PC управлением и автоматизацией задач.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📈</div>
+                <h3>Торговые Боты</h3>
+                <p>Автоматизированные торговые системы для MT5. Анализ рынка, Price Action стратегии, генерация сигналов.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🎬</div>
+                <h3>Видео Системы</h3>
+                <p>Автоматическая обработка видео для Instagram. Скачивание, монтаж, наложение эффектов и субтитров.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">⚡</div>
+                <h3>Автоматизация</h3>
+                <p>Парсеры данных, боты для Telegram, интеграции API. Экономлю время через умную автоматизацию.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="section-header fade-in">
+            <div class="section-tag">Проекты</div>
+            <h2 class="section-title">Мои работы</h2>
+            <p class="section-desc">Реальные проекты с проверенными результатами</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-image">🎯</div>
+                <div class="project-content">
+                    <h3>OPTIMUS System</h3>
+                    <p>Универсальная AI-платформа: голосовой ассистент, торговый бот, видео система, PDF конвертер.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Flask</span>
+                        <span class="project-tag">AI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">📊</div>
+                <div class="project-content">
+                    <h3>MT5 Price Action Bot</h3>
+                    <p>Торговый бот с анализом структуры рынка, определением свингов и генерацией сигналов.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">MQL5</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">MT5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">🎥</div>
+                <div class="project-content">
+                    <h3>Instagram Video System</h3>
+                    <p>Автоматическое создание видео контента: скачивание, обработка, эффекты, субтитры.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">FFmpeg</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="contact-box fade-in">
+            <div class="contact-content">
+                <h2>Готов начать проект?</h2>
+                <p>Свяжитесь со мной для обсуждения вашей идеи. Отвечаю в течение 24 часов.</p>
+                <div class="contact-links">
+                    <a href="https://t.me/YuVitaLIY" class="contact-link" target="_blank">
+                        <span class="contact-icon">📱</span>
+                        Telegram
+                    </a>
+                    <a href="https://www.instagram.com/yu.vi.an" class="contact-link" target="_blank">
+                        <span class="contact-icon">📷</span>
+                        Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Виталий Югай | <a href="#">AI Engineer & Developer</a></p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+
+        // Photo carousel
+        (function () {
+            const track = document.querySelector('.carousel-track');
+            if (!track) return;
+
+            const slides = track.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            const carousel = document.querySelector('.carousel');
+            let current = 0;
+            let autoplay;
+
+            function goTo(i) {
+                current = (i + slides.length) % slides.length;
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dots.forEach((dot, di) => dot.classList.toggle('active', di === current));
+            }
+
+            function startAutoplay() {
+                autoplay = setInterval(() => goTo(current + 1), 4500);
+            }
+
+            function resetAutoplay() {
+                clearInterval(autoplay);
+                startAutoplay();
+            }
+
+            prevBtn.addEventListener('click', () => { goTo(current - 1); resetAutoplay(); });
+            nextBtn.addEventListener('click', () => { goTo(current + 1); resetAutoplay(); });
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index, 10)); resetAutoplay(); });
+            });
+
+            carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
+            carousel.addEventListener('mouseleave', startAutoplay);
+
+            startAutoplay();
+        })();
+    </script>
+</body>
+</html>
