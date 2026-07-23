@@ -1,1146 +1,787 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Виталий Югай | AI Engineer & Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #6C5CE7;
-            --primary-dark: #5B4BD5;
-            --secondary: #00B4D8;
-            --accent: #FF6B6B;
-            --dark: #211F3B;
-            --darker: #F8F7FC;
-            --light: #FFFFFF;
-            --gray: #6B6B80;
-            --card-bg: #FFFFFF;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--darker);
-            color: var(--dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background: radial-gradient(circle at 20% 80%, rgba(108, 92, 231, 0.10) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(0, 180, 216, 0.07) 0%, transparent 50%),
-                        radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.05) 0%, transparent 50%);
-            animation: bgMove 20s ease-in-out infinite;
-        }
-
-        @keyframes bgMove {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(2%, 2%) rotate(1deg); }
-            50% { transform: translate(0, 4%) rotate(0deg); }
-            75% { transform: translate(-2%, 2%) rotate(-1deg); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.8);
-            border-bottom: 1px solid rgba(33, 31, 59, 0.06);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--gray);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--dark);
-        }
-
-        .nav-cta {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white !important;
-            padding: 0.7rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 5% 4rem;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            text-align: center;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--card-bg);
-            border: 1px solid rgba(108, 92, 231, 0.3);
-            padding: 0.5rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--secondary);
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.08);
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: #00FF88;
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease-out 0.1s both;
-        }
-
-        .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: 1.3rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out 0.3s both;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.5);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--dark);
-            border: 2px solid rgba(33, 31, 59, 0.15);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            background: rgba(108, 92, 231, 0.1);
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(33, 31, 59, 0.08);
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Services Section */
-        .section {
-            padding: 6rem 5%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-tag {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-
-        .section-desc {
-            color: var(--gray);
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .service-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(33, 31, 59, 0.07);
-            border-radius: 24px;
-            padding: 2.5rem;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(33, 31, 59, 0.05);
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(108, 92, 231, 0.3);
-            box-shadow: 0 30px 60px rgba(108, 92, 231, 0.15);
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-card:nth-child(1) .service-icon { background: rgba(108, 92, 231, 0.15); }
-        .service-card:nth-child(2) .service-icon { background: rgba(0, 180, 216, 0.15); }
-        .service-card:nth-child(3) .service-icon { background: rgba(255, 107, 107, 0.15); }
-        .service-card:nth-child(4) .service-icon { background: rgba(0, 200, 130, 0.15); }
-
-        .service-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .service-card p {
-            color: var(--gray);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        /* About Section */
-        .about {
-            background: linear-gradient(180deg, transparent, rgba(108, 92, 231, 0.03), transparent);
-        }
-
-        .about-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text p {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .about-text .highlight {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-top: 2rem;
-        }
-
-        .skill-tag {
-            background: rgba(108, 92, 231, 0.15);
-            border: 1px solid rgba(108, 92, 231, 0.3);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .about-visual {
-            position: relative;
-        }
-
-        .code-window {
-            background: #0D0D12;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .code-header {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 1rem 1.5rem;
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .code-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .code-dot:nth-child(1) { background: #FF5F56; }
-        .code-dot:nth-child(2) { background: #FFBD2E; }
-        .code-dot:nth-child(3) { background: #27CA40; }
-
-        .code-body {
-            padding: 1.5rem;
-            font-family: 'Fira Code', 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            line-height: 1.8;
-        }
-
-        .code-line {
-            display: flex;
-        }
-
-        .code-num {
-            color: rgba(255, 255, 255, 0.2);
-            width: 30px;
-            user-select: none;
-        }
-
-        .code-content .keyword { color: #C678DD; }
-        .code-content .function { color: #61AFEF; }
-        .code-content .string { color: #98C379; }
-        .code-content .comment { color: #5C6370; }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(33, 31, 59, 0.07);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.4s;
-            box-shadow: 0 10px 30px rgba(33, 31, 59, 0.05);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(108, 92, 231, 0.3);
-            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.12);
-        }
-
-        .project-image {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-content p {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .project-tag {
-            background: rgba(0, 180, 216, 0.12);
-            color: var(--secondary);
-            padding: 0.3rem 0.8rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        /* Gallery / Carousel Section */
-        .carousel {
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .carousel-viewport {
-            position: relative;
-            border-radius: 24px;
-            overflow: hidden;
-            background: var(--card-bg);
-            border: 1px solid rgba(33, 31, 59, 0.07);
-            box-shadow: 0 20px 50px rgba(33, 31, 59, 0.1);
-        }
-
-        .carousel-track {
-            display: flex;
-            transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            flex-shrink: 0;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            height: 420px;
-            object-fit: cover;
-            display: block;
-            background: #F1F0F9;
-        }
-
-        .carousel-caption {
-            padding: 1.3rem 1.5rem 1.6rem;
-            text-align: center;
-        }
-
-        .carousel-caption h4 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 0.3rem;
-        }
-
-        .carousel-caption p {
-            color: var(--gray);
-            font-size: 0.88rem;
-        }
-
-        .carousel-btn {
-            position: absolute;
-            top: 210px;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid rgba(33, 31, 59, 0.1);
-            background: rgba(255, 255, 255, 0.92);
-            color: var(--dark);
-            font-size: 1.5rem;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 20px rgba(33, 31, 59, 0.12);
-            transition: all 0.3s;
-        }
-
-        .carousel-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #FFFFFF;
-        }
-
-        .carousel-prev { left: 14px; }
-        .carousel-next { right: 14px; }
-
-        .carousel-dots {
-            display: flex;
-            justify-content: center;
-            gap: 0.6rem;
-            margin-top: 1.5rem;
-        }
-
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            border: 1px solid rgba(108, 92, 231, 0.4);
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .carousel-dot.active {
-            width: 26px;
-            border-radius: 4px;
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        @media (max-width: 768px) {
-            .carousel-slide img {
-                height: 320px;
-            }
-
-            .carousel-btn {
-                top: 160px;
-                width: 38px;
-                height: 38px;
-                font-size: 1.3rem;
-            }
-        }
-
-        /* Contact Section */
-        .contact {
-            text-align: center;
-            background: linear-gradient(180deg, transparent, rgba(108, 92, 231, 0.05));
-        }
-
-        .contact-box {
-            max-width: 700px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border: 1px solid rgba(108, 92, 231, 0.3);
-            border-radius: 30px;
-            padding: 4rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.1);
-        }
-
-        .contact-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(108, 92, 231, 0.1) 0%, transparent 50%);
-            animation: rotate 20s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .contact-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-
-        .contact p {
-            color: var(--gray);
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 1rem 2rem;
-            background: rgba(108, 92, 231, 0.06);
-            border: 1px solid rgba(108, 92, 231, 0.18);
-            border-radius: 50px;
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-
-        .contact-link:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #FFFFFF;
-            transform: translateY(-3px);
-        }
-
-        .contact-icon {
-            font-size: 1.3rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem 5%;
-            text-align: center;
-            border-top: 1px solid rgba(33, 31, 59, 0.06);
-        }
-
-        footer p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem 5%;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 6rem 5% 3rem;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-stats {
-                flex-direction: column;
-                gap: 2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .services-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-box {
-                padding: 2.5rem 1.5rem;
-            }
-        }
-
-        /* Scroll animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yugay Vitaliy — Backend & ML разработчик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a12;
+    --bg-soft:#12121e;
+    --card:#161625;
+    --card-border:#26263a;
+    --text:#f2f2f7;
+    --text-dim:#9797ad;
+    --accent1:#ff5ec4;
+    --accent2:#7c5cff;
+    --accent3:#3ddcff;
+    --accent4:#ffb84d;
+    --gradient: linear-gradient(120deg, var(--accent2), var(--accent1) 55%, var(--accent4));
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent2); color:#fff;}
+
+  /* background glow blobs */
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(120px); opacity:.35; z-index:0; pointer-events:none;
+  }
+  .blob1{width:500px; height:500px; background:var(--accent2); top:-150px; left:-150px;}
+  .blob2{width:450px; height:450px; background:var(--accent1); top:20%; right:-180px;}
+  .blob3{width:400px; height:400px; background:var(--accent3); bottom:-150px; left:10%;}
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6%;
+    backdrop-filter:blur(14px);
+    background:rgba(10,10,18,.55);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .logo{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.25rem;
+    background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{
+    font-size:.92rem; color:var(--text-dim); font-weight:500; transition:color .25s;
+    position:relative;
+  }
+  nav a:hover{color:var(--text);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:2px; background:var(--text);}
+
+  section{position:relative; z-index:1; padding:140px 6% 100px;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding-top:100px;
+    gap:60px; flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 480px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:.8rem; color:var(--accent3);
+    border:1px solid rgba(61,220,255,.3); padding:6px 14px; border-radius:30px;
+    margin-bottom:24px; background:rgba(61,220,255,.06);
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent3); box-shadow:0 0 8px var(--accent3);}
+  h1{
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:clamp(2.4rem, 5.5vw, 4.4rem); line-height:1.05; margin-bottom:20px;
+  }
+  h1 .grad{
+    background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    font-size:1.15rem; color:var(--text-dim); max-width:560px; margin-bottom:36px; line-height:1.6;
+  }
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 28px; border-radius:12px; font-weight:600; font-size:.95rem;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .btn-primary{
+    background:var(--gradient); color:#0a0a12;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 30px rgba(124,92,255,.35);}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,.18); color:var(--text);
+  }
+  .btn-ghost:hover{transform:translateY(-3px); border-color:var(--accent3); color:var(--accent3);}
+
+  .hero-visual{
+    flex:1 1 340px; display:flex; justify-content:center; align-items:center;
+  }
+  .avatar-wrap{
+    position:relative; width:300px; height:300px;
+  }
+  .avatar-ring{
+    position:absolute; inset:-14px; border-radius:36px;
+    background:var(--gradient); opacity:.7; filter:blur(2px);
+    animation:spin 10s linear infinite;
+  }
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .avatar-img{
+    position:relative; width:300px; height:300px; border-radius:32px; object-fit:cover;
+    border:4px solid var(--bg); z-index:2; display:block;
+  }
+  .stat-chip{
+    position:absolute; z-index:3; background:var(--card); border:1px solid var(--card-border);
+    padding:10px 16px; border-radius:14px; font-family:'JetBrains Mono', monospace; font-size:.8rem;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+  }
+  .stat-chip b{display:block; font-family:'Space Grotesk', sans-serif; font-size:1.1rem; color:var(--accent4);}
+  .chip1{top:-10px; right:-30px;}
+  .chip2{bottom:10px; left:-40px;}
+
+  /* SECTION TITLES */
+  .section-head{margin-bottom:56px; max-width:640px;}
+  .section-label{
+    font-family:'JetBrains Mono', monospace; color:var(--accent1); font-size:.85rem;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; display:block;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif; font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:700;
+  }
+  .section-head p{color:var(--text-dim); margin-top:14px; font-size:1.05rem; line-height:1.6;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:start;}
+  .about-text p{color:var(--text-dim); font-size:1.05rem; line-height:1.8; margin-bottom:18px;}
+  .about-text strong{color:var(--text);}
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .fact-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:18px; padding:24px;
+    transition:transform .25s, border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-6px); border-color:var(--accent2);}
+  .fact-card .num{
+    font-family:'Space Grotesk', sans-serif; font-size:2rem; font-weight:700;
+    background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .fact-card .lbl{color:var(--text-dim); font-size:.88rem; margin-top:6px;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;}
+  .skill-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:20px; padding:28px;
+    transition:transform .25s, border-color .25s;
+  }
+  .skill-card:hover{transform:translateY(-6px); border-color:var(--accent1);}
+  .skill-card .icon{
+    width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--gradient); font-size:1.3rem; margin-bottom:18px;
+  }
+  .skill-card h3{font-family:'Space Grotesk', sans-serif; font-size:1.15rem; margin-bottom:12px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--text-dim);
+    border:1px solid var(--card-border); padding:5px 11px; border-radius:8px;
+  }
+
+  /* PROJECTS */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:28px;}
+  .project-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:22px; padding:30px;
+    display:flex; flex-direction:column; gap:16px; position:relative; overflow:hidden;
+    transition:transform .3s, border-color .3s;
+  }
+  .project-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gradient);
+    transform:scaleX(0); transform-origin:left; transition:transform .3s;
+  }
+  .project-card:hover{transform:translateY(-8px); border-color:rgba(255,255,255,.2);}
+  .project-card:hover::before{transform:scaleX(1);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .project-top h3{font-family:'Space Grotesk', sans-serif; font-size:1.3rem;}
+  .project-link{
+    width:38px; height:38px; border-radius:10px; border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .25s, border-color .25s;
+  }
+  .project-link:hover{background:var(--gradient); border-color:transparent;}
+  .project-card p{color:var(--text-dim); font-size:.95rem; line-height:1.65; flex-grow:1;}
+  .project-card .tag-row{margin-top:auto;}
+  .project-repo{
+    font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--accent3);
+  }
+
+  .github-cta{
+    margin-top:48px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
+    background:var(--card); border:1px solid var(--card-border); border-radius:20px; padding:28px 32px;
+  }
+  .github-cta p{color:var(--text-dim); font-size:.95rem;}
+  .github-cta strong{color:var(--text); font-family:'Space Grotesk', sans-serif;}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--card); border:1px solid var(--card-border); border-radius:28px;
+    padding:60px 6%; text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-box::after{
+    content:''; position:absolute; inset:0; background:var(--gradient); opacity:.08; z-index:0;
+  }
+  .contact-box > *{position:relative; z-index:1;}
+  .contact-box h2{font-family:'Space Grotesk', sans-serif; font-size:clamp(1.8rem,4vw,2.8rem); margin-bottom:16px;}
+  .contact-box p{color:var(--text-dim); max-width:480px; margin:0 auto 32px; font-size:1.05rem;}
+  .contact-links{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+
+  footer{
+    text-align:center; padding:36px 6%; color:var(--text-dim); font-size:.85rem;
+    border-top:1px solid rgba(255,255,255,.06); position:relative; z-index:1;
+  }
+  footer a{color:var(--accent3);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* CURSOR GLOW */
+  .cursor-glow{
+    position:fixed; width:480px; height:480px; border-radius:50%; pointer-events:none; z-index:0;
+    background:radial-gradient(circle, rgba(124,92,255,.22), rgba(255,94,196,.08) 45%, transparent 72%);
+    transform:translate(-50%,-50%); left:0; top:0; opacity:0; transition:opacity .4s ease; will-change:transform;
+  }
+
+  /* ROTATOR */
+  .rotator{
+    font-family:'JetBrains Mono', monospace; font-size:clamp(1rem,2.2vw,1.3rem);
+    color:var(--text-dim); margin-bottom:28px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    min-height:1.6em;
+  }
+  .rotator .cursor-blink{
+    display:inline-block; width:2px; height:1.2em; background:var(--accent3); margin-left:2px;
+    animation:blink 1s step-end infinite; vertical-align:middle;
+  }
+  #rotateText{
+    background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* MARQUEE */
+  .marquee-wrap{
+    position:relative; overflow:hidden; z-index:1;
+    border-top:1px solid rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.07);
+    padding:20px 0; background:var(--bg-soft);
+  }
+  .marquee-track{
+    display:flex; gap:52px; width:max-content;
+    animation:marquee 26s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track{animation-play-state:paused;}
+  .marquee-track span{
+    font-family:'JetBrains Mono', monospace; font-size:1rem; color:var(--text-dim);
+    white-space:nowrap; display:flex; align-items:center; gap:12px;
+  }
+  .marquee-track span i{font-style:normal; color:var(--accent1);}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* SERVICES BENTO */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:minmax(180px,auto); gap:24px;
+  }
+  .service-card{
+    grid-column:span 3; background:var(--card); border:1px solid var(--card-border); border-radius:26px;
+    padding:32px; position:relative; overflow:hidden; transition:transform .2s ease, border-color .3s;
+    transform-style:preserve-3d;
+  }
+  .service-card.big{grid-column:span 4;}
+  .service-card.small{grid-column:span 2;}
+  .service-card:hover{border-color:rgba(255,255,255,.22);}
+  .service-card.featured{
+    grid-column:span 6;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--gradient) border-box;
+    border:2px solid transparent;
+    display:flex; align-items:center; gap:32px; flex-wrap:wrap;
+  }
+  .service-card.featured .service-icon{font-size:3.4rem;}
+  .service-card.featured .service-copy{flex:1 1 300px;}
+  .badge{
+    position:absolute; top:22px; right:22px; font-family:'JetBrains Mono', monospace; font-size:.68rem;
+    background:var(--gradient); color:#0a0a12; padding:5px 12px; border-radius:20px; font-weight:700;
+    letter-spacing:.03em; text-transform:uppercase;
+  }
+  .service-icon{font-size:2.2rem; display:inline-block; margin-bottom:18px;}
+  .service-card h3{font-family:'Space Grotesk', sans-serif; font-size:1.35rem; margin-bottom:10px;}
+  .service-card p{color:var(--text-dim); font-size:.95rem; line-height:1.65;}
+  .service-card .tag-row{margin-top:16px;}
+  @media(max-width:760px){
+    .service-card, .service-card.big, .service-card.small, .service-card.featured{grid-column:span 6;}
+  }
+
+  /* PROCESS TIMELINE */
+  .process-row{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; counter-reset:step;
+  }
+  .step{
+    background:var(--card); border:1px solid var(--card-border); border-radius:20px; padding:26px; position:relative;
+  }
+  .step::before{
+    counter-increment:step; content:"0" counter(step);
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.8rem;
+    background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
+    display:block; margin-bottom:14px;
+  }
+  .step h4{font-family:'Space Grotesk', sans-serif; font-size:1.05rem; margin-bottom:8px;}
+  .step p{color:var(--text-dim); font-size:.9rem; line-height:1.55;}
+
+  @media(hover:none){ .cursor-glow{display:none;} }
+
+  @media(max-width:860px){
+    nav{position:fixed; top:70px; right:6%; background:var(--bg-soft); border:1px solid var(--card-border);
+      border-radius:16px; padding:20px; flex-direction:column; display:none;}
+    nav.open{display:flex;}
+    nav ul{flex-direction:column; gap:18px;}
+    .menu-toggle{display:flex;}
+    .about-grid{grid-template-columns:1fr;}
+    .facts{margin-top:20px;}
+  }
+</style>
 </head>
 <body>
-    <div class="bg-animation"></div>
 
-    <nav>
-        <div class="logo">VITALIY.YUGAY</div>
-        <ul class="nav-links">
-            <li><a href="#about">Обо мне</a></li>
-            <li><a href="#gallery">Фото</a></li>
-            <li><a href="#services">Услуги</a></li>
-            <li><a href="#projects">Проекты</a></li>
-            <li><a href="#contact" class="nav-cta">Связаться</a></li>
-        </ul>
-    </nav>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span>Доступен для проектов</span>
-            </div>
-            <h1>
-                Виталий Югай<br>
-                <span class="gradient">AI Engineer & Developer</span>
-            </h1>
-            <p class="hero-subtitle">
-                Создаю интеллектуальные системы, торговых ботов и автоматизацию. 
-                Превращаю идеи в работающие AI-решения.
-            </p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">
-                    💬 Написать мне
-                </a>
-                <a href="#projects" class="btn btn-secondary">
-                    📂 Смотреть проекты
-                </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-label">Лет опыта</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Проектов</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">20+</div>
-                    <div class="stat-label">Клиентов</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<header>
+  <div class="logo">YugayV</div>
+  <nav id="nav">
+    <ul>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#skills">Навыки</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</header>
 
-    <section class="section about" id="about">
-        <div class="about-content">
-            <div class="about-text fade-in">
-                <h2>Привет! Я создаю будущее с AI</h2>
-                <p>
-                    Я <span class="highlight">AI Engineer</span> и <span class="highlight">Full-Stack Developer</span> 
-                    с опытом создания интеллектуальных систем автоматизации.
-                </p>
-                <p>
-                    Специализируюсь на разработке <span class="highlight">торговых ботов</span>, 
-                    <span class="highlight">AI-ассистентов</span>, систем обработки видео и парсеров.
-                    Работаю с современными технологиями машинного обучения и нейросетями.
-                </p>
-                <div class="skills-list">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Machine Learning</span>
-                    <span class="skill-tag">MT5/MQL5</span>
-                    <span class="skill-tag">Flask</span>
-                    <span class="skill-tag">Neural Networks</span>
-                    <span class="skill-tag">Telegram Bots</span>
-                    <span class="skill-tag">Video Processing</span>
-                    <span class="skill-tag">FFmpeg</span>
-                </div>
-            </div>
-            <div class="about-visual fade-in">
-                <div class="code-window">
-                    <div class="code-header">
-                        <div class="code-dot"></div>
-                        <div class="code-dot"></div>
-                        <div class="code-dot"></div>
-                    </div>
-                    <div class="code-body">
-                        <div class="code-line">
-                            <span class="code-num">1</span>
-                            <span class="code-content"><span class="keyword">class</span> <span class="function">AIBot</span>:</span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">2</span>
-                            <span class="code-content">    <span class="keyword">def</span> <span class="function">__init__</span>(self):</span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">3</span>
-                            <span class="code-content">        self.model = <span class="string">"GPT-4"</span></span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">4</span>
-                            <span class="code-content">        self.voice = <span class="string">"Nova"</span></span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">5</span>
-                            <span class="code-content">        </span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">6</span>
-                            <span class="code-content">    <span class="keyword">def</span> <span class="function">think</span>(self, task):</span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">7</span>
-                            <span class="code-content">        <span class="comment"># Создаю AI решения</span></span>
-                        </div>
-                        <div class="code-line">
-                            <span class="code-num">8</span>
-                            <span class="code-content">        <span class="keyword">return</span> <span class="function">analyze</span>(task)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="hero" id="hero">
+  <div class="hero-text reveal">
+    <div class="eyebrow"><span class="dot"></span> Открыт для проектов</div>
+    <h1>Yugay Vitaliy —<br><span class="grad">Backend &amp; ML разработчик</span></h1>
+    <div class="rotator">Я делаю: <span id="rotateText"></span><span class="cursor-blink"></span></div>
+    <p class="hero-sub">
+      Строю AI/ML-системы для трейдинга, торговых дашбордов и автоматизации: от исследовательских ноутбуков
+      и обучения моделей до Telegram-ботов, продакшн-пайплайнов и деплоя в Docker/Railway.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/YugayV" target="_blank" rel="noopener">
+        Смотреть GitHub →
+      </a>
+      <a class="btn btn-ghost" href="#contact">Связаться</a>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img class="avatar-img" src="https://avatars.githubusercontent.com/u/169462583?v=4" alt="Yugay Vitaliy">
+      <div class="stat-chip chip1"><b>156</b>репозиториев</div>
+      <div class="stat-chip chip2"><b>🦈 Pull Shark</b>достижение GitHub</div>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="gallery">
-        <div class="section-header fade-in">
-            <div class="section-tag">Фото</div>
-            <h2 class="section-title">Немного обо мне лично</h2>
-            <p class="section-desc">Рабочее место и подтверждённая квалификация</p>
-        </div>
-        <div class="carousel fade-in">
-            <div class="carousel-viewport">
-                <div class="carousel-track">
-                    <div class="carousel-slide">
-                        <img src="images/photo1.jpg" alt="Виталий Югай за рабочим местом">
-                        <div class="carousel-caption">
-                            <h4>Виталий Югай</h4>
-                            <p>AI Engineer & Developer</p>
-                        </div>
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="images/photo2.jpg" alt="Сертификат AI Senior Level">
-                        <div class="carousel-caption">
-                            <h4>Сертификат AI Senior Level</h4>
-                            <p>Online Educational Academy VeraVia edu</p>
-                        </div>
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="images/photo3.jpg" alt="Дипломы об окончании курсов">
-                        <div class="carousel-caption">
-                            <h4>Подтверждённые квалификации</h4>
-                            <p>Сертификаты о прохождении курсов</p>
-                        </div>
-                    </div>
-                </div>
-                <button class="carousel-btn carousel-prev" aria-label="Предыдущее фото">‹</button>
-                <button class="carousel-btn carousel-next" aria-label="Следующее фото">›</button>
-            </div>
-            <div class="carousel-dots">
-                <button class="carousel-dot active" data-index="0" aria-label="Фото 1"></button>
-                <button class="carousel-dot" data-index="1" aria-label="Фото 2"></button>
-                <button class="carousel-dot" data-index="2" aria-label="Фото 3"></button>
-            </div>
-        </div>
-    </section>
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span><i>★</i> PYTHON</span>
+    <span><i>★</i> MACHINE LEARNING</span>
+    <span><i>★</i> TRADING BOTS</span>
+    <span><i>★</i> DATA SCIENCE</span>
+    <span><i>★</i> TELEGRAM AI</span>
+    <span><i>★</i> BUSINESS ANALYTICS</span>
+    <span><i>★</i> LOVE STORIES</span>
+    <span><i>★</i> DOCKER / RAILWAY</span>
+    <span><i>★</i> PYTHON</span>
+    <span><i>★</i> MACHINE LEARNING</span>
+    <span><i>★</i> TRADING BOTS</span>
+    <span><i>★</i> DATA SCIENCE</span>
+    <span><i>★</i> TELEGRAM AI</span>
+    <span><i>★</i> BUSINESS ANALYTICS</span>
+    <span><i>★</i> LOVE STORIES</span>
+    <span><i>★</i> DOCKER / RAILWAY</span>
+  </div>
+</div>
 
-    <section class="section" id="services">
-        <div class="section-header fade-in">
-            <div class="section-tag">Услуги</div>
-            <h2 class="section-title">Что я создаю</h2>
-            <p class="section-desc">Полный спектр AI-решений для вашего бизнеса</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card fade-in">
-                <div class="service-icon">🤖</div>
-                <h3>AI Ассистенты</h3>
-                <p>Умные голосовые помощники с пониманием русского языка. Интеграция с Telegram, PC управлением и автоматизацией задач.</p>
-            </div>
-            <div class="service-card fade-in">
-                <div class="service-icon">📈</div>
-                <h3>Торговые Боты</h3>
-                <p>Автоматизированные торговые системы для MT5. Анализ рынка, Price Action стратегии, генерация сигналов.</p>
-            </div>
-            <div class="service-card fade-in">
-                <div class="service-icon">🎬</div>
-                <h3>Видео Системы</h3>
-                <p>Автоматическая обработка видео для Instagram. Скачивание, монтаж, наложение эффектов и субтитров.</p>
-            </div>
-            <div class="service-card fade-in">
-                <div class="service-icon">⚡</div>
-                <h3>Автоматизация</h3>
-                <p>Парсеры данных, боты для Telegram, интеграции API. Экономлю время через умную автоматизацию.</p>
-            </div>
-        </div>
-    </section>
+<section id="about">
+  <div class="section-head reveal">
+    <span class="section-label">Обо мне</span>
+    <h2>Разработчик, который доводит модели до продакшна</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Я специализируюсь на <strong>backend- и ML-разработке</strong>: собираю системы, которые анализируют рынки,
+        принимают решения на основе моделей и работают автономно 24/7. В основе моих проектов — Python,
+        ансамбли ML-моделей (XGBoost, Random Forest, Gradient Boosting, LightGBM, LSTM) и архитектуры на базе
+        price action / SNR / SMC для крипто и форекс-рынков.
+      </p>
+      <p>
+        Помимо трейдинг-систем делаю <strong>Telegram-ботов</strong> с интеграцией AI (DeepSeek), дашборды на
+        Streamlit, пайплайны обработки видео и автоматизацию публикаций в соцсетях. Все проекты деплою в Docker
+        и Railway, стараюсь держать код воспроизводимым — от исследовательского ноутбука до рабочего сервиса.
+      </p>
+    </div>
+    <div class="facts reveal">
+      <div class="fact-card"><div class="num">156</div><div class="lbl">репозиториев на GitHub</div></div>
+      <div class="fact-card"><div class="num">6+</div><div class="lbl">продакшн-проектов ниже</div></div>
+      <div class="fact-card"><div class="num">Python</div><div class="lbl">основной язык разработки</div></div>
+      <div class="fact-card"><div class="num">ML/AI</div><div class="lbl">трейдинг и автоматизация</div></div>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="projects">
-        <div class="section-header fade-in">
-            <div class="section-tag">Проекты</div>
-            <h2 class="section-title">Мои работы</h2>
-            <p class="section-desc">Реальные проекты с проверенными результатами</p>
-        </div>
-        <div class="projects-grid">
-            <div class="project-card fade-in">
-                <div class="project-image">🎯</div>
-                <div class="project-content">
-                    <h3>OPTIMUS System</h3>
-                    <p>Универсальная AI-платформа: голосовой ассистент, торговый бот, видео система, PDF конвертер.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Flask</span>
-                        <span class="project-tag">AI</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card fade-in">
-                <div class="project-image">📊</div>
-                <div class="project-content">
-                    <h3>MT5 Price Action Bot</h3>
-                    <p>Торговый бот с анализом структуры рынка, определением свингов и генерацией сигналов.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">MQL5</span>
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">MT5</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card fade-in">
-                <div class="project-image">🎥</div>
-                <div class="project-content">
-                    <h3>Instagram Video System</h3>
-                    <p>Автоматическое создание видео контента: скачивание, обработка, эффекты, субтитры.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">FFmpeg</span>
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">AI</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="section-label">Навыки</span>
+    <h2>Стек и инструменты</h2>
+    <p>То, что использую в реальных проектах — от исследования данных до продакшн-деплоя.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="icon">🧠</div>
+      <h3>ML / Data Science</h3>
+      <div class="tag-row">
+        <span class="tag">XGBoost</span><span class="tag">Random Forest</span>
+        <span class="tag">LightGBM</span><span class="tag">LSTM</span>
+        <span class="tag">Grid Search</span><span class="tag">Jupyter</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="icon">📈</div>
+      <h3>Trading Systems</h3>
+      <div class="tag-row">
+        <span class="tag">Price Action</span><span class="tag">SNR / SMC</span>
+        <span class="tag">Backtesting</span><span class="tag">Pine Script</span>
+        <span class="tag">TradingView</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="icon">⚙️</div>
+      <h3>Backend &amp; Infra</h3>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">Docker</span>
+        <span class="tag">Railway</span><span class="tag">Streamlit</span>
+        <span class="tag">REST API</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="icon">🤖</div>
+      <h3>Боты &amp; автоматизация</h3>
+      <div class="tag-row">
+        <span class="tag">Telegram Bot API</span><span class="tag">DeepSeek AI</span>
+        <span class="tag">SQLite</span><span class="tag">OCR</span>
+        <span class="tag">Instagram / TikTok API</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="section contact" id="contact">
-        <div class="contact-box fade-in">
-            <div class="contact-content">
-                <h2>Готов начать проект?</h2>
-                <p>Свяжитесь со мной для обсуждения вашей идеи. Отвечаю в течение 24 часов.</p>
-                <div class="contact-links">
-                    <a href="https://t.me/YuVitaLIY" class="contact-link" target="_blank">
-                        <span class="contact-icon">📱</span>
-                        Telegram
-                    </a>
-                    <a href="https://www.instagram.com/yu.vi.an" class="contact-link" target="_blank">
-                        <span class="contact-icon">📷</span>
-                        Instagram
-                    </a>
-                </div>
-            </div>
+<section id="services">
+  <div class="section-head reveal">
+    <span class="section-label">Услуги</span>
+    <h2>Чем могу быть полезен</h2>
+    <p>От сухих цифр до вирусного контента — закрываю задачу целиком, а не только код.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card big reveal tilt">
+      <div class="service-icon">📊</div>
+      <h3>Бизнес-аналитика</h3>
+      <p>
+        Превращаю сырые данные компании в понятные дашборды и метрики: где теряются деньги, что растёт,
+        на чём строить решения. Отчёты, которые читает не только аналитик, но и владелец бизнеса.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Дашборды</span><span class="tag">KPI</span><span class="tag">Python / SQL</span>
+      </div>
+    </div>
+
+    <div class="service-card small reveal tilt">
+      <div class="service-icon">🧬</div>
+      <h3>Data Science</h3>
+      <p>
+        Прогнозные модели, классификация, автоматизация решений на основе данных — от гипотезы до
+        рабочего пайплайна.
+      </p>
+      <div class="tag-row">
+        <span class="tag">ML</span><span class="tag">Прогнозы</span>
+      </div>
+    </div>
+
+    <div class="service-card small reveal tilt">
+      <div class="service-icon">🤖</div>
+      <h3>Боты и автоматизация</h3>
+      <p>
+        Telegram-боты с AI на борту, автопостинг, интеграции — рутина работает без вас, 24/7.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Telegram</span><span class="tag">DeepSeek</span>
+      </div>
+    </div>
+
+    <div class="service-card big reveal tilt">
+      <div class="service-icon">📈</div>
+      <h3>Trading &amp; Quant-системы</h3>
+      <p>
+        Торговые боты и дашборды на price action, SNR/SMC и ML-ансамблях. Бэктест, риск-метрики,
+        авто-деплой — от идеи до работающей стратегии.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Backtesting</span><span class="tag">ML Ensemble</span><span class="tag">Streamlit</span>
+      </div>
+    </div>
+
+    <div class="service-card featured reveal tilt">
+      <div class="badge">🔥 самое популярное</div>
+      <div class="service-icon">💌</div>
+      <div class="service-copy">
+        <h3>Love Stories Creator</h3>
+        <p>
+          Персональные AI-истории любви на заказ: цепляющий сценарий, генерация видео и хуков (те же технологии,
+          что и в вирусных Instagram/TikTok Reels), голос, музыка и монтаж под ключ. Идеально для признаний,
+          предложений руки и сердца, годовщин и подарков, которые невозможно забыть.
+        </p>
+        <div class="tag-row">
+          <span class="tag">AI-сценарий</span><span class="tag">Видео-генерация</span><span class="tag">Вирусные хуки</span><span class="tag">Персонализация</span>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <footer>
-        <p>© 2026 Виталий Югай | <a href="#">AI Engineer & Developer</a></p>
-    </footer>
+  </div>
+</section>
 
-    <script>
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+<section>
+  <div class="section-head reveal">
+    <span class="section-label">Процесс</span>
+    <h2>Как я работаю</h2>
+  </div>
+  <div class="process-row">
+    <div class="step reveal">
+      <h4>Бриф и цель</h4>
+      <p>Обсуждаем задачу: что должно измениться в цифрах, боте или истории — и для кого.</p>
+    </div>
+    <div class="step reveal">
+      <h4>Прототип</h4>
+      <p>Быстрый рабочий вариант — модель, дашборд или сценарий — чтобы сверить направление.</p>
+    </div>
+    <div class="step reveal">
+      <h4>Продакшн</h4>
+      <p>Довожу до рабочего сервиса: Docker, Railway, автотесты, мониторинг.</p>
+    </div>
+    <div class="step reveal">
+      <h4>Поддержка</h4>
+      <p>Дорабатываю после запуска — фиксирую баги, добавляю фичи, слежу за метриками.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="section-label">Проекты</span>
+    <h2>Избранные работы с GitHub</h2>
+    <p>Оригинальные (не форкнутые) репозитории — реальные проекты, которые показывают подход к разработке.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>BTC Impulse AI Dashboard</h3>
+        <a class="project-link" href="https://github.com/YugayV/priceaction" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Дашборд на Streamlit для анализа BTC в реальном времени: свечи с SNR-зонами, ансамбль ML-моделей
+        (XGBoost + RF + GB) для предсказания вероятности импульса, интеграция с TradingView через bridge-payload.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">ML Ensemble</span><span class="tag">Railway</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/priceaction</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>EURUSD AI Trading Bot</h3>
+        <a class="project-link" href="https://github.com/YugayV/deepseekai_v2" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Торговый бот для форекса и крипты: индикаторы Alligator + Fractals, voting-ensemble моделей,
+        AI-советник на DeepSeek, Telegram-уведомления и дашборд с авто-деплоем на Railway каждые 10 минут.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">DeepSeek API</span><span class="tag">Telegram</span><span class="tag">Docker</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/deepseekai_v2</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>FX AI Research (RiskCurve)</h3>
+        <a class="project-link" href="https://github.com/YugayV/start_local" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Исследование мультирежимной классификации валютных пар: LSTM и LightGBM модели на 10-летней истории
+        EURUSD, анализ волатильности, риск-кривые и отчёты по результатам тестирования.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">LSTM</span><span class="tag">LightGBM</span><span class="tag">Jupyter</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/start_local</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>Wisdom Daily Bot</h3>
+        <a class="project-link" href="https://github.com/YugayV/motiv_bot" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Telegram-бот для автопубликации мотивационных цитат по расписанию: генерация текста через DeepSeek,
+        избранное, поиск по категориям, статистика и админ-панель. Задеплоен в Docker.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">DeepSeek API</span><span class="tag">Docker</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/motiv_bot</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>AI Instagram Video System</h3>
+        <a class="project-link" href="https://github.com/YugayV/video_maker1" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Система для создания вирусного видео-контента: генератор цепляющих хуков, предсказание вирусного
+        потенциала, монтаж и конвертация видео, планировщик публикаций.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">Video Processing</span><span class="tag">Docker</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/video_maker1</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <h3>Kor Export Tool</h3>
+        <a class="project-link" href="https://github.com/YugayV/kor_export" target="_blank" rel="noopener" aria-label="GitHub">↗</a>
+      </div>
+      <p>
+        Утилита для расчёта таможенного утильсбора с веб-интерфейсом и Telegram-ботом: парсинг данных,
+        OCR-скрипты и автоматическая генерация отчётов.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">HTML</span><span class="tag">OCR</span>
+      </div>
+      <div class="project-repo">github.com/YugayV/kor_export</div>
+    </div>
+
+  </div>
+
+  <div class="github-cta reveal">
+    <p><strong>156 репозиториев</strong> в открытом доступе — весь код и история коммитов на GitHub.</p>
+    <a class="btn btn-primary" href="https://github.com/YugayV" target="_blank" rel="noopener">Открыть профиль →</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box reveal">
+    <h2>Есть проект? Обсудим.</h2>
+    <p>Открыт к предложениям по backend, ML и автоматизации — от идеи до продакшна.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:vamp.09.94@gmail.com">✉ vamp.09.94@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/YugayV" target="_blank" rel="noopener">GitHub / YugayV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yugay Vitaliy. Сайт собран на основе <a href="https://github.com/YugayV" target="_blank" rel="noopener">github.com/YugayV</a>.
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Rotator / typewriter ----
+  const rotateWords = [
+    'ML-модели, которые торгуют 24/7',
+    'дашборды, которые продают идеи',
+    'ботов, которые работают без сна',
+    'бизнес-аналитику, которая экономит деньги',
+    'AI-истории, в которые влюбляются'
+  ];
+  const rotateEl = document.getElementById('rotateText');
+  if(rotateEl){
+    let wIdx = 0, cIdx = 0, deleting = false;
+    function tick(){
+      const word = rotateWords[wIdx];
+      if(!deleting){
+        cIdx++;
+        rotateEl.textContent = word.slice(0, cIdx);
+        if(cIdx === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+      } else {
+        cIdx--;
+        rotateEl.textContent = word.slice(0, cIdx);
+        if(cIdx === 0){ deleting = false; wIdx = (wIdx+1) % rotateWords.length; }
+      }
+      setTimeout(tick, deleting ? 35 : 55);
+    }
+    tick();
+  }
+
+  // ---- Cursor glow ----
+  const glow = document.getElementById('cursorGlow');
+  if(glow && matchMedia('(hover:hover)').matches){
+    window.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+    });
+    window.addEventListener('mouseleave', () => glow.style.opacity = '0');
+  }
+
+  // ---- Tilt effect ----
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // ---- Count-up numbers ----
+  function countUp(el, target, suffix){
+    let cur = 0;
+    const step = Math.max(1, Math.round(target/40));
+    const iv = setInterval(() => {
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(iv); }
+      el.textContent = cur + (suffix||'');
+    }, 25);
+  }
+  const countTargets = [
+    {sel:'.chip1 b', value:156, suffix:''},
+    {sel:'.fact-card:nth-child(1) .num', value:156, suffix:''}
+  ];
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        countTargets.forEach(t => {
+          const el = document.querySelector(t.sel);
+          if(el && el === e.target) countUp(el, t.value, t.suffix);
         });
+        countIo.unobserve(e.target);
+      }
+    });
+  }, {threshold:.4});
+  countTargets.forEach(t => { const el = document.querySelector(t.sel); if(el) countIo.observe(el); });
+</script>
 
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.style.background = 'rgba(255, 255, 255, 0.95)';
-            } else {
-                nav.style.background = 'rgba(255, 255, 255, 0.8)';
-            }
-        });
-
-        // Photo carousel
-        (function () {
-            const track = document.querySelector('.carousel-track');
-            if (!track) return;
-
-            const slides = track.querySelectorAll('.carousel-slide');
-            const dots = document.querySelectorAll('.carousel-dot');
-            const prevBtn = document.querySelector('.carousel-prev');
-            const nextBtn = document.querySelector('.carousel-next');
-            const carousel = document.querySelector('.carousel');
-            let current = 0;
-            let autoplay;
-
-            function goTo(i) {
-                current = (i + slides.length) % slides.length;
-                track.style.transform = `translateX(-${current * 100}%)`;
-                dots.forEach((dot, di) => dot.classList.toggle('active', di === current));
-            }
-
-            function startAutoplay() {
-                autoplay = setInterval(() => goTo(current + 1), 4500);
-            }
-
-            function resetAutoplay() {
-                clearInterval(autoplay);
-                startAutoplay();
-            }
-
-            prevBtn.addEventListener('click', () => { goTo(current - 1); resetAutoplay(); });
-            nextBtn.addEventListener('click', () => { goTo(current + 1); resetAutoplay(); });
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index, 10)); resetAutoplay(); });
-            });
-
-            carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
-            carousel.addEventListener('mouseleave', startAutoplay);
-
-            startAutoplay();
-        })();
-    </script>
 </body>
 </html>
