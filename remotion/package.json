@@ -1,0 +1,22 @@
+{
+  "name": "partfolio-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion-видео для портфолио",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render PortfolioIntro out/portfolio-intro.mp4",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.512",
+    "@remotion/google-fonts": "^4.0.512",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.512"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
